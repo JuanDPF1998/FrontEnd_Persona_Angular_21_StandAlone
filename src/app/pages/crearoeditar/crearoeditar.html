@@ -1,0 +1,162 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow">
+        <!-- Título dinámico -->
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">
+            {{ esEdicion ? '✏️ Editar Persona' : '➕ Nueva Persona' }}
+          </h3>
+        </div>
+
+        <div class="card-body">
+          <!-- FORMULARIO REACTIVO -->
+          <form [formGroup]="personaForm" (ngSubmit)="guardar()">
+            
+            <!-- Campo NOMBRE -->
+            <div class="mb-3">
+              <label for="nombre" class="form-label">Nombre *</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="nombre" 
+                formControlName="nombre"
+                [class.is-invalid]="f['nombre'].invalid && f['nombre'].touched"
+                placeholder="Ej: Juan">
+              
+              @if (f['nombre'].invalid && f['nombre'].touched) {
+                <div class="invalid-feedback">
+                  @if (f['nombre'].errors?.['required']) {
+                    <span>El nombre es obligatorio</span>
+                  }
+                  @if (f['nombre'].errors?.['maxlength']) {
+                    <span>Máximo 50 caracteres</span>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Campo APELLIDOS -->
+            <div class="mb-3">
+              <label for="apellidos" class="form-label">Apellidos *</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="apellidos" 
+                formControlName="apellidos"
+                [class.is-invalid]="f['apellidos'].invalid && f['apellidos'].touched"
+                placeholder="Ej: Pérez García">
+              
+              @if (f['apellidos'].invalid && f['apellidos'].touched) {
+                <div class="invalid-feedback">
+                  @if (f['apellidos'].errors?.['required']) {
+                    <span>Los apellidos son obligatorios</span>
+                  }
+                  @if (f['apellidos'].errors?.['maxlength']) {
+                    <span>Máximo 50 caracteres</span>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Campo DIRECCIÓN -->
+            <div class="mb-3">
+              <label for="direccion" class="form-label">Dirección *</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="direccion" 
+                formControlName="direccion"
+                [class.is-invalid]="f['direccion'].invalid && f['direccion'].touched"
+                placeholder="Ej: Calle Principal #123">
+              
+              @if (f['direccion'].invalid && f['direccion'].touched) {
+                <div class="invalid-feedback">
+                  @if (f['direccion'].errors?.['required']) {
+                    <span>La dirección es obligatoria</span>
+                  }
+                  @if (f['direccion'].errors?.['maxlength']) {
+                    <span>Máximo 100 caracteres</span>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Campo CORREO -->
+            <div class="mb-3">
+              <label for="correo" class="form-label">Correo electrónico *</label>
+              <input 
+                type="email" 
+                class="form-control" 
+                id="correo" 
+                formControlName="correo"
+                [class.is-invalid]="f['correo'].invalid && f['correo'].touched"
+                placeholder="ejemplo@correo.com">
+              
+              @if (f['correo'].invalid && f['correo'].touched) {
+                <div class="invalid-feedback">
+                  @if (f['correo'].errors?.['required']) {
+                    <span>El correo es obligatorio</span>
+                  }
+                  @if (f['correo'].errors?.['email']) {
+                    <span>Debe ser un correo válido</span>
+                  }
+                  @if (f['correo'].errors?.['maxlength']) {
+                    <span>Máximo 50 caracteres</span>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Campo TELÉFONO -->
+            <div class="mb-3">
+              <label for="telefono" class="form-label">Teléfono *</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="telefono" 
+                formControlName="telefono"
+                [class.is-invalid]="f['telefono'].invalid && f['telefono'].touched"
+                placeholder="10 a 12 dígitos (Opcional)">
+              
+              @if (f['telefono'].invalid && f['telefono'].touched) {
+                <div class="invalid-feedback">
+                  @if (f['telefono'].errors?.['pattern']) {
+                    <span>Debe tener entre 10 y 12 dígitos</span>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Mensaje de error general -->
+            @if (error) {
+              <div class="alert alert-danger">
+                {{ error }}
+              </div>
+            }
+
+            <!-- Botones -->
+            <div class="d-flex gap-2 justify-content-end">
+              <button 
+                type="button" 
+                class="btn btn-secondary" 
+                (click)="cancelar()">
+                Cancelar
+              </button>
+              <button 
+                type="submit" 
+                class="btn btn-primary" 
+                [disabled]="cargando">
+                @if (cargando) {
+                  <span class="spinner-border spinner-border-sm me-2"></span>
+                }
+                {{ cargando ? 'Guardando...' : (esEdicion ? 'Actualizar' : 'Guardar') }}
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
